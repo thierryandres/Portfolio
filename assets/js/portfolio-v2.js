@@ -51,7 +51,6 @@
     const accent = accents[(accents.indexOf(root.dataset.accent) + 1) % accents.length];
     setAccent(accent); save('portfolio-accent', accent);
   });
-  $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
 
   // One-time typewriter intro with a stable layout and accessible full text.
@@ -245,4 +244,5 @@
     });
   }
 })();
+
 
