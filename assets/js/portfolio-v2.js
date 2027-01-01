@@ -47,6 +47,43 @@
   });
   $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
+
+  // One-time typewriter intro with a stable layout and accessible full text.
+  const introTyping = $('[data-typewriter]');
+  if (introTyping && !reduceMotion.matches && !document.hidden &&
+      (!location.hash || location.hash === '#hero') &&
+      introTyping.getBoundingClientRect().top < innerHeight) {
+    const source = $('.typewriter-source', introTyping);
+    const visual = $('.typewriter-visual', introTyping);
+    if (source && visual) {
+      const characters = Array.from(source.textContent);
+      let timeout = 0;
+      let position = 0;
+      let finished = false;
+      function finishTyping() {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timeout);
+        visual.hidden = true;
+        introTyping.classList.remove('is-typing');
+        document.removeEventListener('visibilitychange', handleVisibility);
+        reduceMotion.removeEventListener('change', handleMotion);
+      }
+      function handleVisibility() { if (document.hidden) finishTyping(); }
+      function handleMotion() { if (reduceMotion.matches) finishTyping(); }
+      function writeCharacter() {
+        if (finished) return;
+        visual.textContent = characters.slice(0, ++position).join('');
+        timeout = setTimeout(position < characters.length ? writeCharacter : finishTyping, position < characters.length ? 24 : 100);
+      }
+      visual.hidden = false;
+      introTyping.classList.add('is-typing');
+      document.addEventListener('visibilitychange', handleVisibility);
+      reduceMotion.addEventListener('change', handleMotion);
+      writeCharacter();
+    }
+  }
+
   // Site navigation and active section; no constantly running animation loop.
   const navigation = $('[data-nav-panel]');
   const menu = $('[data-nav-toggle]');

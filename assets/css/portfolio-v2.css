@@ -290,3 +290,13 @@ body.nav-open .nav-scrim { pointer-events:auto; opacity:1; }
 .theme-toggle__glyph{display:block;font-size:0;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle,currentColor 0 4px,transparent 4.5px),repeating-conic-gradient(transparent 0deg 24deg,currentColor 24deg 36deg,transparent 36deg 45deg);mask:radial-gradient(circle,#000 0 4.5px,transparent 5px 6px,#000 6.5px 100%);}
 html[data-theme="light"] .theme-toggle__glyph{width:16px;height:16px;mask:none;background:none;box-shadow:inset -6px -2px 0 currentColor;transform:rotate(-25deg);}
 
+
+/* A short, one-shot introduction; reserve the full text's layout from the start. */
+.hero-subline[data-typewriter]{position:relative;}
+.hero-subline.is-typing .typewriter-source{opacity:0;}
+.typewriter-visual{position:absolute;inset:0;pointer-events:none;}
+.typewriter-visual::after{content:"";display:inline-block;width:2px;height:1em;vertical-align:-.12em;background:var(--accent);margin-left:3px;}
+@media(prefers-reduced-motion:reduce){
+ .hero-subline.is-typing .typewriter-source{opacity:1;}
+ .typewriter-visual{display:none!important;}
+}
