@@ -149,68 +149,6 @@
     });
   }
 
-  // A tiny playable preview of the existing open-source flag game.
-  const quiz = $('[data-flag-quiz]');
-  if (quiz) {
-    const questions = [
-      { flag: 'japan', hint: 'Weisser Hintergrund mit einem roten Kreis in der Mitte', answers: ['China', 'Japan', 'Indonesien'], correct: 'Japan' },
-      { flag: 'switzerland', hint: 'Rotes Quadrat mit weissem Kreuz', answers: ['Schweiz', 'Dänemark', 'Österreich'], correct: 'Schweiz' },
-      { flag: 'sweden', hint: 'Blauer Hintergrund mit gelbem Kreuz', answers: ['Norwegen', 'Finnland', 'Schweden'], correct: 'Schweden' }
-    ];
-    const progress = $('[data-quiz-progress]', quiz);
-    const flag = $('[data-quiz-flag]', quiz);
-    const panel = $('[data-quiz-panel]', quiz);
-    const options = $('[data-quiz-options]', quiz);
-    const feedback = $('[data-quiz-feedback]', quiz);
-    const next = $('[data-quiz-next]', quiz);
-    let question = 0, score = 0, answered = false, complete = false;
-    function renderQuestion() {
-      const item = questions[question];
-      answered = false; complete = false;
-      progress.textContent = (question + 1) + ' / ' + questions.length;
-      flag.className = 'quiz-flag flag-' + item.flag;
-      flag.setAttribute('aria-label', 'Zu erratende Flagge: ' + item.hint);
-      panel.classList.remove('is-complete');
-      feedback.textContent = '';
-      next.hidden = true;
-      options.replaceChildren();
-      item.answers.forEach(answer => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = answer;
-        button.addEventListener('click', () => {
-          if (answered) return;
-          answered = true;
-          const correct = answer === item.correct;
-          if (correct) score++;
-          $$('button', options).forEach(choice => {
-            choice.disabled = true;
-            choice.classList.toggle('is-correct', choice.textContent === item.correct);
-            choice.classList.toggle('is-incorrect', choice === button && !correct);
-          });
-          feedback.textContent = correct ? 'Richtig!' : 'Richtig wäre: ' + item.correct + '.';
-          flag.setAttribute('aria-label', 'Flagge von ' + item.correct);
-          next.hidden = false;
-          next.textContent = question === questions.length - 1 ? 'Ergebnis →' : 'Weiter →';
-          next.focus({ preventScroll: true });
-        });
-        options.append(button);
-      });
-    }
-    next.addEventListener('click', () => {
-      if (complete) { score = 0; question = 0; renderQuestion(); options.firstElementChild?.focus({ preventScroll: true }); return; }
-      if (!answered) return;
-      if (++question < questions.length) { renderQuestion(); options.firstElementChild?.focus({ preventScroll: true }); return; }
-      complete = true;
-      progress.textContent = 'Fertig';
-      panel.classList.add('is-complete');
-      feedback.textContent = score + ' / ' + questions.length + ' richtig.' + (score === questions.length ? ' Stark!' : ' Noch eine Runde?');
-      next.textContent = 'Nochmal ↻';
-    });
-    renderQuestion();
-    panel.hidden = false;
-  }
-
   const triggers = $$('[data-lightbox-trigger]');
   const box = $('[data-lightbox]');
   if (box && triggers.length) {
@@ -220,8 +158,7 @@
     const closeButton = $('.lightbox__close', box);
     const back = $('[data-lightbox-prev]', box);
     const next = $('[data-lightbox-next]', box);
-    const random = $('[data-gallery-random]');
-    let index = 0, lastRandom = -1, returnFocus = null, opened = false;
+    let index = 0, returnFocus = null, opened = false;
     function show(position) {
       index = (position + triggers.length) % triggers.length;
       const item = triggers[index];
@@ -263,13 +200,5 @@
         }
       }
     });
-    if (random) {
-      random.hidden = false;
-      random.addEventListener('click', () => {
-        const choices = triggers.map((_, i) => i).filter(i => i !== lastRandom);
-        lastRandom = choices[Math.floor(Math.random() * choices.length)] ?? 0;
-        open(lastRandom, random);
-      });
-    }
   }
 })();
