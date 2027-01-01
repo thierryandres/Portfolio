@@ -87,10 +87,10 @@
       entries.forEach(({ target, isIntersecting }) => {
         if (isIntersecting) { target.classList.remove('is-reveal-pending'); observer.unobserve(target); }
       });
-    }, { threshold: 0, rootMargin: '0px 0px -32px 0px' });
+    }, { threshold: .06, rootMargin: '0px 0px -48px 0px' });
     $$('[data-scroll-reveal]').forEach(el => {
       el.classList.add('scroll-reveal');
-      if (el.getBoundingClientRect().top > innerHeight - 32) {
+      if (el.getBoundingClientRect().top > innerHeight - 48) {
         el.classList.add('is-reveal-pending');
         observer.observe(el);
         el.addEventListener('focusin', () => { el.classList.remove('is-reveal-pending'); observer.unobserve(el); }, { once: true });
@@ -202,3 +202,4 @@
     });
   }
 })();
+
