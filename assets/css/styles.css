@@ -1361,3 +1361,5 @@ html[data-theme="light"] .glow-btn { color: white; }
         transition: none;
     }
 }
+
+.main-content > section[id] { scroll-margin-top: calc(var(--header-height) + 1rem); }

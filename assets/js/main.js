@@ -393,7 +393,7 @@
             return;
         }
 
-        const links = Array.from(document.querySelectorAll(".nav-list a[href^='index.html#']"));
+        const links = Array.from(document.querySelectorAll(".nav-list a[href^='#']"));
         const items = links
             .map((link) => {
                 if (!(link instanceof HTMLAnchorElement)) {
