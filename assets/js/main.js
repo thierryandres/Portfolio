@@ -4,10 +4,7 @@
     document.addEventListener("DOMContentLoaded", () => {
         initThemeToggle();
         initMobileNav();
-        initRevealObserver();
         initGalleryLightbox();
-        initHomeEntrance();
-        initScrollProgress();
         initHeaderScrollState();
         initScrollSpy();
         setFooterYear();
@@ -117,35 +114,6 @@
                 closeNav();
             }
         });
-    }
-
-    function initRevealObserver() {
-        const revealItems = document.querySelectorAll("[data-reveal]");
-        if (!revealItems.length) {
-            return;
-        }
-
-        if (reduceMotion || !("IntersectionObserver" in window)) {
-            revealItems.forEach((item) => item.classList.add("is-visible"));
-            return;
-        }
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("is-visible");
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            {
-                rootMargin: "0px 0px -10% 0px",
-                threshold: 0.18
-            }
-        );
-
-        revealItems.forEach((item) => observer.observe(item));
     }
 
     function initGalleryLightbox() {
@@ -314,72 +282,6 @@
 
     function isHomePage() {
         return document.body?.dataset.page === "home";
-    }
-
-    function initHomeEntrance() {
-        if (!isHomePage()) {
-            return;
-        }
-
-        const body = document.body;
-        const stagedItems = Array.from(document.querySelectorAll("[data-home-entrance-item]"));
-        const header = document.querySelector("[data-home-entrance='header']");
-
-        if (!(body instanceof HTMLBodyElement)) {
-            return;
-        }
-
-        if (reduceMotion) {
-            body.classList.add("home-entered");
-            return;
-        }
-
-        body.classList.add("home-entering");
-
-        if (header instanceof HTMLElement) {
-            header.style.setProperty("--entrance-delay", "0ms");
-        }
-
-        stagedItems.forEach((item, index) => {
-            if (item instanceof HTMLElement) {
-                item.style.setProperty("--entrance-delay", `${80 + index * 76}ms`);
-            }
-        });
-
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                body.classList.add("home-entered");
-                body.classList.remove("home-entering");
-            });
-        });
-    }
-
-    function initScrollProgress() {
-        if (!isHomePage()) {
-            return;
-        }
-
-        const root = document.documentElement;
-        let ticking = false;
-
-        const update = () => {
-            const maxScrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-            const progress = Math.max(0, Math.min(1, window.scrollY / maxScrollable));
-            root.style.setProperty("--scroll-progress", progress.toFixed(4));
-            ticking = false;
-        };
-
-        const requestUpdate = () => {
-            if (ticking) {
-                return;
-            }
-            ticking = true;
-            requestAnimationFrame(update);
-        };
-
-        window.addEventListener("scroll", requestUpdate, { passive: true });
-        window.addEventListener("resize", requestUpdate, { passive: true });
-        update();
     }
 
     function initHeaderScrollState() {

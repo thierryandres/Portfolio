@@ -3,26 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="img/Minimalist TA logo in black and white.png">
+    <link rel="icon" type="image/webp" href="img/favicon-128.webp">
     <title>Thierry Andres – Persönliche Website</title>
     <meta name="description" content="Thierry Andres aus dem Oberaargau. Informatik, Reisen und Sport.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/styles.css">
     <meta name="google-site-verification" content="-5ek1b52KnOvfp3J7Kvg3nGDh5UIB9D-ABO_LtC8rbY" />
 </head>
 <body data-page="home">
 <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-<div class="home-fx" aria-hidden="true">
-    <span class="home-fx__orb home-fx__orb--a"></span>
-    <span class="home-fx__orb home-fx__orb--b"></span>
-    <span class="home-fx__orb home-fx__orb--c"></span>
-</div>
 
-<header class="site-header" data-home-entrance="header">
+<header class="site-header">
     <div class="header-inner">
-        <a class="logo" href="index.html#hero" data-home-entrance-item>Thierry Andres</a>
+        <a class="logo" href="index.html#hero">Thierry Andres</a>
         <nav class="site-nav" id="primary-navigation" data-nav-panel>
             <ul class="nav-list">
                 <li><a href="index.html#hero">Start</a></li>
@@ -34,7 +26,7 @@
                 <li><a href="impressum.html">Impressum</a></li>
             </ul>
         </nav>
-        <div class="header-actions" data-home-entrance-item>
+        <div class="header-actions">
             <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Zum hellen Modus wechseln" aria-pressed="false">
                 <span class="theme-toggle__glyph" aria-hidden="true">◐</span>
             </button>
@@ -49,24 +41,24 @@
 <div class="nav-scrim" data-nav-scrim aria-hidden="true"></div>
 
 <main id="main-content" class="main-content">
-    <section id="hero" class="section-shell glass hero reveal" data-reveal data-home-entrance-item>
+    <section id="hero" class="section-shell glass hero reveal">
         <div class="hero__grid">
             <div class="hero__intro">
                 <h1>Thierry Andres</h1>
                 <p class="hero__subline">Informatik, Reisen und Sport.</p>
             </div>
             <figure class="hero__portrait">
-                <img src="img/OsakaNachtPortrait.JPEG" alt="Portrait von Thierry Andres" loading="eager" width="1200" height="1600">
+                <img src="img/portrait-800.webp" srcset="img/portrait-480.webp 480w, img/portrait-800.webp 800w, img/portrait-1200.webp 1200w" sizes="(min-width: 1180px) 475px, (min-width: 768px) 43vw, (min-width: 720px) 40vw, calc(100vw - 70px)" alt="Portrait von Thierry Andres" loading="eager" fetchpriority="high" decoding="async" width="800" height="1067">
             </figure>
         </div>
     </section>
 
-    <section id="now" class="section-shell glass reveal" data-reveal>
+    <section id="now" class="section-shell glass">
         <h2 class="section-title">Über mich</h2>
         <p>Ich komme aus dem Oberaargau und mache eine Ausbildung zum Informatiker EFZ in Applikationsentwicklung bei Bystronic. Neben der Lehre entwickle ich eigene Websites und Softwareprojekte. In meiner Freizeit mache ich gerne Sport und entdecke neue Orte.</p>
     </section>
 
-    <section id="skills-honest" class="section-shell glass reveal" data-reveal>
+    <section id="skills-honest" class="section-shell glass">
         <h2 class="section-title">Informatik</h2>
         <p class="section-lead">Technologien, mit denen ich arbeite oder bereits Erfahrung gesammelt habe.</p>
         <div class="badge-cloud" aria-label="Technologien">
@@ -83,7 +75,7 @@
         </div>
     </section>
 
-    <section id="life" class="section-shell glass reveal" data-reveal>
+    <section id="life" class="section-shell glass">
         <h2 class="section-title">Hobbys</h2>
         <p class="section-lead">Neben Reisen verbringe ich meine Freizeit gerne draussen und mit Sport.</p>
         <div class="life-grid">
@@ -102,42 +94,42 @@
         </div>
     </section>
 
-    <section id="gallery" class="section-shell glass reveal" data-reveal>
+    <section id="gallery" class="section-shell glass">
         <h2 class="section-title">Galerie</h2>
         <div class="gallery-grid" data-gallery-grid>
-            <button class="gallery-item" type="button" data-lightbox-trigger data-src="img/Motorradmitthierry.JPEG" data-alt="Thierry mit Motorrad" data-caption="Motorrad">
-                <img src="img/Motorradmitthierry.JPEG" alt="Thierry mit Motorrad" loading="lazy" width="1536" height="2048">
+            <button class="gallery-item" type="button" data-lightbox-trigger data-src="img/motorcycle-1280.webp" data-alt="Thierry mit Motorrad" data-caption="Motorrad">
+                <img src="img/motorcycle-800.webp" alt="Thierry mit Motorrad" loading="lazy" decoding="async" width="800" height="1422">
                 <span class="gallery-item__label">Motorrad</span>
             </button>
-            <button class="gallery-item" type="button" data-lightbox-trigger data-src="img/Klettern.JPEG" data-alt="Thierry beim Klettern" data-caption="Klettern">
-                <img src="img/Klettern.JPEG" alt="Thierry beim Klettern" loading="lazy" width="6000" height="4000">
+            <button class="gallery-item" type="button" data-lightbox-trigger data-src="img/climbing-1279.webp" data-alt="Thierry beim Klettern" data-caption="Klettern">
+                <img src="img/climbing-799.webp" alt="Thierry beim Klettern" loading="lazy" decoding="async" width="799" height="533">
                 <span class="gallery-item__label">Klettern</span>
             </button>
-            <button class="gallery-item" type="button" data-lightbox-trigger data-src="img/Hundi.JPEG" data-alt="Thierry mit Hundeskulptur" data-caption="Unterwegs">
-                <img src="img/Hundi.JPEG" alt="Thierry mit Hundeskulptur" loading="lazy" width="1536" height="2048">
+            <button class="gallery-item" type="button" data-lightbox-trigger data-src="img/dog-1280.webp" data-alt="Thierry mit Hundeskulptur" data-caption="Unterwegs">
+                <img src="img/dog-800.webp" alt="Thierry mit Hundeskulptur" loading="lazy" decoding="async" width="800" height="1067">
                 <span class="gallery-item__label">Unterwegs</span>
             </button>
-            <button class="gallery-item" type="button" data-lightbox-trigger data-src="img/aufkamelvorpyramiden.JPEG" data-alt="Thierry auf einem Kamel vor den Pyramiden" data-caption="Pyramiden in Ägypten">
-                <img src="img/aufkamelvorpyramiden.JPEG" alt="Thierry auf einem Kamel vor den Pyramiden" loading="lazy" width="1536" height="2048">
+            <button class="gallery-item" type="button" data-lightbox-trigger data-src="img/egypt-1280.webp" data-alt="Thierry auf einem Kamel vor den Pyramiden" data-caption="Pyramiden in Ägypten">
+                <img src="img/egypt-800.webp" alt="Thierry auf einem Kamel vor den Pyramiden" loading="lazy" decoding="async" width="800" height="1067">
                 <span class="gallery-item__label">Pyramiden in Ägypten</span>
             </button>
-            <button class="gallery-item" type="button" data-lightbox-trigger data-src="img/AufKran.JPEG" data-alt="Thierry auf Kran" data-caption="Aussicht über den Oberaargau">
-                <img src="img/AufKran.JPEG" alt="Thierry auf Kran" loading="lazy" width="1536" height="2048">
+            <button class="gallery-item" type="button" data-lightbox-trigger data-src="img/crane-828.webp" data-alt="Thierry auf Kran" data-caption="Aussicht über den Oberaargau">
+                <img src="img/crane-800.webp" alt="Thierry auf Kran" loading="lazy" decoding="async" width="800" height="1410">
                 <span class="gallery-item__label">Aussicht über den Oberaargau</span>
             </button>
         </div>
     </section>
 
-    <section id="contact" class="section-shell glass reveal" data-reveal>
+    <section id="contact" class="section-shell glass">
         <h2 class="section-title">Kontakt</h2>
         <div class="contact-card">
             <div class="contact-icon-row">
                 <a class="contact-icon-link" href="mailto:thierry@thierryandres.ch" aria-label="E-Mail an Thierry senden">
-                    <img class="contact-icon" src="img/email.png" alt="E-Mail Icon" width="400" height="400" loading="lazy">
+                    <img class="contact-icon" src="img/email-96.webp" alt="E-Mail Icon" width="96" height="94" loading="lazy" decoding="async">
                     <span>E-Mail</span>
                 </a>
                 <a class="contact-icon-link" href="https://www.instagram.com/thierry.andres_/" target="_blank" rel="noopener" aria-label="Instagram Profil von Thierry öffnen">
-                    <img class="contact-icon" src="img/instagram-logo.png" alt="Instagram Icon" width="400" height="400" loading="lazy">
+                    <img class="contact-icon" src="img/instagram-96.webp" alt="Instagram Icon" width="96" height="96" loading="lazy" decoding="async">
                     <span>Instagram</span>
                 </a>
             </div>
