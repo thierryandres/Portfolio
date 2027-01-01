@@ -6,6 +6,12 @@
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const english = root.lang.toLowerCase().startsWith('en');
+  const languageLink = $('[data-language-toggle]');
+  languageLink?.addEventListener('click', () => {
+    const hash = location.hash;
+    if (hash && document.getElementById(hash.slice(1))) languageLink.hash = hash;
+  });
   const themeButton = $('[data-theme-toggle]');
   const accentButton = $('[data-accent-toggle]');
   const accents = ['lime', 'cyan', 'sunset'];
@@ -14,7 +20,7 @@
   function setTheme(theme) {
     root.dataset.theme = theme;
     if (themeButton) {
-      const label = theme === 'dark' ? 'Zum hellen Modus wechseln' : 'Zum dunklen Modus wechseln';
+      const label = english ? (theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode') : (theme === 'dark' ? 'Zum hellen Modus wechseln' : 'Zum dunklen Modus wechseln');
       themeButton.setAttribute('aria-label', label);
       themeButton.title = label;
       themeButton.setAttribute('aria-pressed', String(theme === 'light'));
@@ -27,7 +33,7 @@
   function setAccent(accent) {
     root.dataset.accent = accent;
     if (!accentButton) return;
-    const label = 'Farbstil: ' + accentNames[accent] + ' – wechseln';
+    const label = english ? 'Accent colour: ' + accentNames[accent] + ' – change' : 'Farbstil: ' + accentNames[accent] + ' – wechseln';
     accentButton.title = label;
     accentButton.setAttribute('aria-label', label);
     $$('[data-accent-dot]', accentButton).forEach(dot => dot.classList.toggle('is-active', dot.dataset.accentDot === accent));
@@ -94,7 +100,7 @@
       navigation.classList.toggle('open', open);
       document.body.classList.toggle('nav-open', open);
       menu.setAttribute('aria-expanded', String(open));
-      menu.setAttribute('aria-label', open ? 'Navigation schliessen' : 'Navigation öffnen');
+      menu.setAttribute('aria-label', english ? (open ? 'Close navigation' : 'Open navigation') : (open ? 'Navigation schliessen' : 'Navigation öffnen'));
       if (focus) menu.focus();
     }
     menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
@@ -152,7 +158,7 @@
     rideButton.addEventListener('click', async () => {
       if (!riding && !loaded) {
         rideButton.disabled = true;
-        buttonLabel.textContent = 'Lädt …';
+        buttonLabel.textContent = english ? 'Loading …' : 'Lädt …';
         try {
           photo.src = photo.dataset.rideSrc;
           if (photo.decode) await photo.decode();
@@ -161,7 +167,7 @@
           loaded = true;
         } catch {
           photo.removeAttribute('src');
-          buttonLabel.textContent = 'Erneut versuchen';
+          buttonLabel.textContent = english ? 'Try again' : 'Erneut versuchen';
           rideButton.disabled = false;
           return;
         }
@@ -172,7 +178,7 @@
       portrait.setAttribute('aria-hidden', String(riding));
       ride.classList.toggle('is-active', riding);
       ride.setAttribute('aria-hidden', String(!riding));
-      label.textContent = riding ? 'Motorrad' : 'Osaka, Japan';
+      label.textContent = riding ? (english ? 'Motorcycle' : 'Motorrad') : 'Osaka, Japan';
       buttonLabel.textContent = riding ? 'Portrait View' : 'Ride View';
       rideButton.setAttribute('aria-pressed', String(riding));
       clearTimeout(sweepTimer);
