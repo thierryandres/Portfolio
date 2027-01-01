@@ -317,3 +317,23 @@ body.nav-open .nav-scrim { pointer-events:auto; opacity:1; }
  .scroll-reveal,.scroll-reveal.is-reveal-pending{opacity:1;transform:none}
  .hero-sweep{display:none}
 }
+
+/* Font-independent action icons: sharp on every operating system. */
+:is(.button,.text-link,.ride-toggle)>span:last-child[aria-hidden="true"],
+.project-arrow,.gallery-item__label>span:last-child{
+  position:relative;font-size:0;display:inline-grid;place-items:center;
+}
+:is(.button,.text-link,.ride-toggle)>span:last-child[aria-hidden="true"]{width:18px;height:18px;flex:0 0 18px;}
+:is(.button,.text-link,.ride-toggle)>span:last-child[aria-hidden="true"]::before,
+.project-arrow::before,.gallery-item__label>span:last-child::before{
+  content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;
+  background:currentColor;transform:translate(-50%,-50%) rotate(-45deg);
+}
+:is(.button,.text-link,.ride-toggle)>span:last-child[aria-hidden="true"]::after,
+.project-arrow::after,.gallery-item__label>span:last-child::after{
+  content:"";position:absolute;left:calc(50% - 1px);top:calc(50% - 6px);
+  width:7px;height:7px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;
+}
+.hero-actions .button-primary>span:last-child{transform:rotate(90deg);}
+.theme-toggle__glyph{display:block;font-size:0;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle,currentColor 0 4px,transparent 4.5px),repeating-conic-gradient(transparent 0deg 24deg,currentColor 24deg 36deg,transparent 36deg 45deg);mask:radial-gradient(circle,#000 0 4.5px,transparent 5px 6px,#000 6.5px 100%);}
+html[data-theme="light"] .theme-toggle__glyph{width:16px;height:16px;mask:none;background:none;box-shadow:inset -6px -2px 0 currentColor;transform:rotate(-25deg);}
