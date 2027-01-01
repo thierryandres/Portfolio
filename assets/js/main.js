@@ -1,8 +1,11 @@
 ﻿(() => {
     const THEME_KEY = "portfolio-theme";
+    const ACCENT_KEY = "portfolio-accent";
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.addEventListener("DOMContentLoaded", () => {
         initThemeToggle();
+        initAccentToggle();
+        initScrollReveal();
         initMobileNav();
         initGalleryLightbox();
         initHeaderScrollState();
@@ -55,6 +58,63 @@
                 }
             });
         }
+    }
+
+    function initAccentToggle() {
+        const root = document.documentElement;
+        const toggles = document.querySelectorAll("[data-accent-toggle]");
+        const accents = [
+            { id: "cyan", name: "Cyan" },
+            { id: "lime", name: "Lime" },
+            { id: "sunset", name: "Sunset" }
+        ];
+        let saved = null;
+        try { saved = localStorage.getItem(ACCENT_KEY); } catch { /* storage unavailable */ }
+        let index = accents.findIndex((accent) => accent.id === saved);
+        if (index < 0) index = Math.max(0, accents.findIndex((accent) => accent.id === root.dataset.accent));
+
+        const apply = () => {
+            const current = accents[index];
+            const next = accents[(index + 1) % accents.length];
+            root.dataset.accent = current.id;
+            toggles.forEach((toggle) => {
+                const label = `Farbstil: ${current.name}. Zu ${next.name} wechseln`;
+                toggle.setAttribute("aria-label", label);
+                toggle.title = label;
+                toggle.hidden = false;
+            });
+        };
+
+        toggles.forEach((toggle) => {
+            toggle.addEventListener("click", () => {
+                index = (index + 1) % accents.length;
+                apply();
+                try { localStorage.setItem(ACCENT_KEY, accents[index].id); } catch { /* storage unavailable */ }
+            });
+        });
+        apply();
+    }
+
+    function initScrollReveal() {
+        if (reduceMotion || !("IntersectionObserver" in window)) return;
+        const sections = document.querySelectorAll("[data-scroll-reveal]");
+        const show = (section) => {
+            section.classList.remove("is-reveal-pending");
+            observer.unobserve(section);
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) show(entry.target);
+            });
+        }, { rootMargin: "0px 0px -24px 0px", threshold: 0 });
+
+        sections.forEach((section) => {
+            // The portrait and everything already on screen remain immediately visible.
+            if (section.getBoundingClientRect().top <= window.innerHeight) return;
+            section.classList.add("scroll-reveal", "is-reveal-pending");
+            section.addEventListener("focusin", () => show(section), { once: true });
+            observer.observe(section);
+        });
     }
 
     function initMobileNav() {
@@ -140,6 +200,7 @@
         let lastFocused = null;
         let closeTimer = 0;
         let renderToken = 0;
+        let lastRandom = -1;
 
         const readGalleryItem = (itemIndex) => {
             const trigger = triggers[itemIndex];
@@ -232,6 +293,19 @@
         triggers.forEach((trigger, triggerIndex) => {
             trigger.addEventListener("click", () => open(triggerIndex));
         });
+
+        const randomButton = document.querySelector("[data-gallery-random]");
+        if (randomButton instanceof HTMLButtonElement) {
+            randomButton.hidden = false;
+            randomButton.addEventListener("click", () => {
+                let next = Math.floor(Math.random() * triggers.length);
+                if (triggers.length > 1 && next === lastRandom) {
+                    next = (next + 1 + Math.floor(Math.random() * (triggers.length - 1))) % triggers.length;
+                }
+                lastRandom = next;
+                open(next);
+            });
+        }
 
         if (prevButton instanceof HTMLButtonElement) {
             prevButton.addEventListener("click", () => step(-1));

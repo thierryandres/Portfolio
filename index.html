@@ -30,6 +30,11 @@
             <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Zum hellen Modus wechseln" aria-pressed="false">
                 <span class="theme-toggle__glyph" aria-hidden="true">◐</span>
             </button>
+            <button class="icon-btn accent-toggle" type="button" data-accent-toggle aria-label="Farbstil wechseln" title="Farbstil wechseln" hidden>
+                <span class="accent-toggle__dot" data-accent-dot="cyan" aria-hidden="true"></span>
+                <span class="accent-toggle__dot" data-accent-dot="lime" aria-hidden="true"></span>
+                <span class="accent-toggle__dot" data-accent-dot="sunset" aria-hidden="true"></span>
+            </button>
             <button class="icon-btn nav-toggle" type="button" aria-label="Navigation öffnen" aria-controls="primary-navigation" aria-expanded="false" data-nav-toggle>
                 <span></span>
                 <span></span>
@@ -41,7 +46,7 @@
 <div class="nav-scrim" data-nav-scrim aria-hidden="true"></div>
 
 <main id="main-content" class="main-content">
-    <section id="hero" class="section-shell glass hero reveal">
+    <section id="hero" class="section-shell glass hero">
         <div class="hero__grid">
             <div class="hero__intro">
                 <h1>Thierry Andres</h1>
@@ -53,12 +58,12 @@
         </div>
     </section>
 
-    <section id="now" class="section-shell glass">
+    <section id="now" class="section-shell glass" data-scroll-reveal>
         <h2 class="section-title">Über mich</h2>
         <p>Ich komme aus dem Oberaargau und mache eine Ausbildung zum Informatiker EFZ in Applikationsentwicklung bei Bystronic. Neben der Lehre entwickle ich eigene Websites und Softwareprojekte. In meiner Freizeit mache ich gerne Sport und entdecke neue Orte.</p>
     </section>
 
-    <section id="skills-honest" class="section-shell glass">
+    <section id="skills-honest" class="section-shell glass" data-scroll-reveal>
         <h2 class="section-title">Informatik</h2>
         <p class="section-lead">Technologien, mit denen ich arbeite oder bereits Erfahrung gesammelt habe.</p>
         <div class="badge-cloud" aria-label="Technologien">
@@ -75,7 +80,7 @@
         </div>
     </section>
 
-    <section id="life" class="section-shell glass">
+    <section id="life" class="section-shell glass" data-scroll-reveal>
         <h2 class="section-title">Hobbys</h2>
         <p class="section-lead">Neben Reisen verbringe ich meine Freizeit gerne draussen und mit Sport.</p>
         <div class="life-grid">
@@ -94,8 +99,11 @@
         </div>
     </section>
 
-    <section id="gallery" class="section-shell glass">
-        <h2 class="section-title">Galerie</h2>
+    <section id="gallery" class="section-shell glass" data-scroll-reveal>
+        <div class="gallery-heading">
+            <h2 class="section-title">Galerie</h2>
+            <button class="ghost-btn gallery-random" type="button" data-gallery-random hidden>Überrasch mich <span aria-hidden="true">↝</span></button>
+        </div>
         <div class="gallery-grid" data-gallery-grid>
             <button class="gallery-item" type="button" data-lightbox-trigger data-src="img/motorcycle-1280.webp" data-alt="Thierry mit Motorrad" data-caption="Motorrad">
                 <img src="img/motorcycle-800.webp" alt="Thierry mit Motorrad" loading="lazy" decoding="async" width="800" height="1422">
@@ -120,7 +128,7 @@
         </div>
     </section>
 
-    <section id="contact" class="section-shell glass">
+    <section id="contact" class="section-shell glass" data-scroll-reveal>
         <h2 class="section-title">Kontakt</h2>
         <div class="contact-card">
             <div class="contact-icon-row">
