@@ -308,7 +308,7 @@ html[data-theme="light"] .theme-toggle__glyph{width:16px;height:16px;mask:none;b
 /* The language link shares the compact header system, including on small phones. */
 .language-toggle{font-size:.71rem;font-weight:700;letter-spacing:.035em;}
 .language-toggle:hover{color:var(--accent);}
-.privacy-panel h3{font-size:1.15rem;margin:24px 0 8px;letter-spacing:-.025em;}
+.privacy-panel h2{font-size:1.15rem;margin:24px 0 8px;letter-spacing:-.025em;}
 .privacy-panel p:not(.eyebrow){margin:8px 0 14px;}
 .privacy-panel a{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere;}
 .privacy-panel{overflow-wrap:break-word;}
