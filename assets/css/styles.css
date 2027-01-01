@@ -922,7 +922,7 @@ body[data-page="home"] .home-fx__orb {
     position: absolute;
     border-radius: 999px;
     filter: blur(12px);
-    opacity: 0.45;
+    opacity: 0.30;
     mix-blend-mode: screen;
 }
 
@@ -932,7 +932,6 @@ body[data-page="home"] .home-fx__orb--a {
     left: -8vw;
     top: 18vh;
     background: radial-gradient(circle at 30% 30%, rgba(var(--accent-rgb), 0.64), transparent 66%);
-    animation: homeDriftA 14s ease-in-out infinite alternate;
 }
 
 body[data-page="home"] .home-fx__orb--b {
@@ -941,7 +940,6 @@ body[data-page="home"] .home-fx__orb--b {
     right: 8vw;
     top: 8vh;
     background: radial-gradient(circle at 62% 28%, rgba(109, 123, 255, 0.6), transparent 64%);
-    animation: homeDriftB 11s ease-in-out infinite alternate;
 }
 
 body[data-page="home"] .home-fx__orb--c {
@@ -950,7 +948,6 @@ body[data-page="home"] .home-fx__orb--c {
     right: -8vw;
     bottom: -4vh;
     background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.22), transparent 58%);
-    animation: homeDriftC 13s ease-in-out infinite alternate;
 }
 
 body[data-page="home"] .home-fx__scanlines {
@@ -1087,15 +1084,13 @@ body[data-page="home"] .hero__portrait::before {
 }
 
 body[data-page="home"] .hero__portrait img {
-    animation: homeKenBurns 12s ease-in-out infinite alternate;
-    transform-origin: 58% 44%;
 }
 
 body[data-page="home"] .section-shell {
     box-shadow:
         0 30px 84px rgba(2, 6, 16, 0.55),
         0 0 0 1px rgba(var(--accent-rgb), 0.2),
-        0 0 28px rgba(var(--accent-rgb), 0.13);
+        0 0 28px rgba(var(--accent-rgb), 0.07);
     border-color: rgba(var(--accent-rgb), 0.2);
 }
 
