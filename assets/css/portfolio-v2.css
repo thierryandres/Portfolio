@@ -147,7 +147,6 @@ body.nav-open .nav-scrim { pointer-events:auto; opacity:1; }
 .hero-stage.is-shifting .hero-sweep { animation:hero-pass .68s cubic-bezier(.18,.6,.21,1) both; }
 @keyframes hero-pass {0%{opacity:0;transform:translateX(-110%)} 12%{opacity:.88} 75%{opacity:.88}100%{opacity:0;transform:translateX(110%)}}
 .hero-visual-label { position:absolute; left:20px; bottom:21px; right:33px; z-index:2; display:flex; justify-content:space-between; align-items:center; color:white; font-size:.76rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; text-shadow:0 1px 8px #000; }
-.hero-frame-icon { font-size:26px; line-height:1; }
 .ride-toggle { position:absolute; z-index:4; top:16px; right:23px; padding:8px 12px; display:flex; align-items:center; gap:9px; background:#121612ed; color:#fff; border:1px solid #ffffff45; border-radius:3px; font-size:.77rem; font-weight:700; transition:transform .2s ease,border-color .2s; }
 .ride-toggle:hover { transform:translateY(-2px); border-color:var(--accent); }
 .ride-toggle:disabled { opacity:.8; }
