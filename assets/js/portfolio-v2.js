@@ -153,9 +153,9 @@
   const quiz = $('[data-flag-quiz]');
   if (quiz) {
     const questions = [
-      { flag: 'japan', answers: ['China', 'Japan', 'Indonesien'], correct: 'Japan' },
-      { flag: 'switzerland', answers: ['Schweiz', 'Dänemark', 'Österreich'], correct: 'Schweiz' },
-      { flag: 'sweden', answers: ['Norwegen', 'Finnland', 'Schweden'], correct: 'Schweden' }
+      { flag: 'japan', hint: 'Weisser Hintergrund mit einem roten Kreis in der Mitte', answers: ['China', 'Japan', 'Indonesien'], correct: 'Japan' },
+      { flag: 'switzerland', hint: 'Rotes Quadrat mit weissem Kreuz', answers: ['Schweiz', 'Dänemark', 'Österreich'], correct: 'Schweiz' },
+      { flag: 'sweden', hint: 'Blauer Hintergrund mit gelbem Kreuz', answers: ['Norwegen', 'Finnland', 'Schweden'], correct: 'Schweden' }
     ];
     const progress = $('[data-quiz-progress]', quiz);
     const flag = $('[data-quiz-flag]', quiz);
@@ -169,7 +169,7 @@
       answered = false; complete = false;
       progress.textContent = (question + 1) + ' / ' + questions.length;
       flag.className = 'quiz-flag flag-' + item.flag;
-      flag.setAttribute('aria-label', 'Zu erratende Flagge, Frage ' + (question + 1));
+      flag.setAttribute('aria-label', 'Zu erratende Flagge: ' + item.hint);
       panel.classList.remove('is-complete');
       feedback.textContent = '';
       next.hidden = true;
